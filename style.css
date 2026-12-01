@@ -9,11 +9,13 @@ body {
     width: 100%;
     display: flex;
     flex-direction: column;
-    background-color: #e5e5e5;
+    background-color: #eef6fc;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 #login {
+    position: relative;
+    z-index: 1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,27 +26,27 @@ body {
     width: 100%;
     max-width: 360px;
     background-color: #ffffff;
-    border: 3px solid #d4d4d4;
+    border: 3px solid #cce6f9;
     border-radius: 20px;
     padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
     text-align: center;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 136, 204, 0.12);
 }
 
 #login label {
     font-size: 24px;
     font-weight: bold;
-    color: #333333;
+    color: #0e2946;
 }
 
 #login input {
     padding: 12px 14px;
     font-size: 16px;
     border-radius: 12px;
-    border: 2px solid #dcdcdc;
+    border: 2px solid #cce6f9;
     background-color: #ffffff;
 }
 
@@ -68,9 +70,10 @@ body {
     background-color: #0088cc;
 }
 
-/* Header superior */
+/* Header */
 .header {
     position: relative;
+    z-index: 2;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -78,9 +81,10 @@ body {
     height: 95px;
     padding: 0 24px;
     background-color: #ffffff;
+    border-bottom: 2px solid #cce6f9;
     border-bottom-left-radius: 30px;
     border-bottom-right-radius: 30px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 15px rgba(0, 136, 204, 0.08);
 }
 
 .header-left {
@@ -101,13 +105,15 @@ body {
     width: 70px;
     height: 70px;
     border-radius: 50%;
+    object-fit: cover;
 }
+
 .btn-header-action {
     padding: 8px 16px;
     border-radius: 20px;
-    border: 1.5px solid #dcdcdc;
+    border: 1.5px solid #cce6f9;
     background-color: #f4faff;
-    color: #333333;
+    color: #0e2946;
     font-weight: bold;
     font-size: 14px;
     cursor: pointer;
@@ -125,20 +131,34 @@ body {
     width: 20px;
     height: 20px;
 }
+
+/* Pantalla principal Aires y Ventiladorse*/
 .main {
+    position: relative;
     flex: 1;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #e5e5e5;
-    background-image: url("https://egcexswrzkz.exactdn.com/wp-content/uploads/2023/03/cecina.jpg?strip=all");
+    background-image: url("https://media.istockphoto.com/id/2250263881/es/foto/pareja-joven-y-feliz-encendiendo-el-aire-acondicionado-usando-el-mando-a-distancia-y-cambiando.jpg?s=612x612&w=0&k=20&c=vkjgZ_0JtADj8jA0VtWUvEQbyr4VJPNvntl5h1O5FJI=");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    padding: 24px;
+    overflow: hidden;
+}
+
+.main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(244, 250, 255, 0.58) 0%, rgba(14, 41, 70, 0.35) 100%);
+    pointer-events: none;
 }
 
 .buttons-overlay {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -148,22 +168,23 @@ body {
 .btn-main {
     width: 260px;
     height: 95px;
-    border: none;
+    border: 2px solid #00abec;
     border-radius: 20px;
-    background-color: #ffffff;
-    color: #333333;
-    font-size: 20px;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #0077b6;
+    font-size: 22px;
     font-weight: bold;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 20px rgba(0, 136, 204, 0.18);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-main:hover {
-    color: #0088cc;
-    background-color: #f4faff;
+    color: #ffffff;
+    background-color: #00abec;
 }
 
 /* Catálogo */
@@ -183,18 +204,20 @@ body {
 }
 
 .catalog-header h2 {
-    color: #333333;
+    color: #0077b6;
     font-size: 24px;
     background-color: #ffffff;
-    padding: 6px 14px;
+    border: 1.5px solid #cce6f9;
+    padding: 6px 16px;
     border-radius: 14px;
 }
 
 .btn-back {
     padding: 8px 18px;
     border-radius: 20px;
-    border: 1.5px solid #dcdcdc;
+    border: 1.5px solid #cce6f9;
     background-color: #ffffff;
+    color: #0e2946;
     font-weight: bold;
     cursor: pointer;
 }
@@ -213,16 +236,16 @@ body {
 }
 
 .prod-card {
-    width: 210px;
+    width: 215px;
     background-color: #ffffff;
-    border: 3px solid #d4d4d4;
+    border: 2px solid #cce6f9;
     border-radius: 20px;
     padding: 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 15px rgba(0, 136, 204, 0.08);
 }
 
 .prod-card:hover {
@@ -230,18 +253,19 @@ body {
 }
 
 .prod-card img {
-    width: 90px;
-    height: 90px;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
     border-radius: 12px;
     margin-bottom: 10px;
     background-color: #ffffff;
     padding: 4px;
-    border: 1px solid #eeeeee;
+    border: 1px solid #e6f2fb;
 }
 
 .prod-card h3 {
     font-size: 15px;
-    color: #333333;
+    color: #0e2946;
     text-align: center;
     margin-bottom: 6px;
     font-weight: bold;
@@ -249,7 +273,7 @@ body {
 
 .prod-card .precio {
     font-size: 16px;
-    color: #007ea7;
+    color: #0077b6;
     font-weight: bold;
     margin-bottom: 12px;
 }
@@ -262,7 +286,7 @@ body {
     background-color: #00abec;
     color: #ffffff;
     font-weight: bold;
-    font-size: 13px;
+    font-size: 14px;
     cursor: pointer;
 }
 
@@ -272,11 +296,14 @@ body {
 
 /* Footer y carrito */
 .footer {
+    position: relative;
+    z-index: 2;
     width: 100%;
     background-color: #ffffff;
+    border-top: 2px solid #cce6f9;
     border-top-left-radius: 30px;
     border-top-right-radius: 30px;
-    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 -4px 15px rgba(0, 136, 204, 0.08);
 }
 
 .productos-carrito {
@@ -291,14 +318,14 @@ body {
 
 .producto-carrito-card {
     background-color: #f4faff;
-    border: 3px solid #d4d4d4;
+    border: 2px solid #cce6f9;
     border-radius: 20px;
     padding: 14px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 15px rgba(0, 136, 204, 0.08);
 }
 
 .producto-carrito-info {
@@ -310,9 +337,10 @@ body {
 .producto-carrito-info img {
     width: 68px;
     height: 68px;
+    object-fit: contain;
     border-radius: 12px;
     background-color: #ffffff;
-    border: 1px solid #e0e0e0;
+    border: 1px solid #cce6f9;
     padding: 4px;
 }
 
@@ -324,12 +352,12 @@ body {
 
 .producto-carrito-datos h4 {
     font-size: 16px;
-    color: #333333;
+    color: #0e2946;
 }
 
 .producto-carrito-datos span {
     font-size: 14px;
-    color: #007ea7;
+    color: #0077b6;
     font-weight: bold;
 }
 
@@ -371,6 +399,37 @@ body {
 
 .btn-quitar:hover {
     background-color: #ffcdd2;
+}
+
+.carrito-resumen-compra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #e3f3fd;
+    border: 2px solid #00abec;
+    border-radius: 18px;
+    padding: 14px 20px;
+}
+
+.carrito-total {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0e2946;
+}
+
+.btn-finalizar-compra {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 14px;
+    background-color: #0088cc;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-finalizar-compra:hover {
+    background-color: #006699;
 }
 
 .hidden {

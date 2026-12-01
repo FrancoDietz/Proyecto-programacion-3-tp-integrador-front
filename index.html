@@ -4,18 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cachopos Xavi</title>
+    <title>Aires y Ventiladores</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="https://img.magnific.com/vector-premium/ilustracion-vectorial-diseno-logotipo-restaurante-fondo-blanco_833755-21687.jpg?semt=ais_hybrid&w=740&q=80">
+    <link rel="icon" href="https://static.vecteezy.com/system/resources/previews/055/735/645/non_2x/fan-icon-with-blades-cooling-ventilation-air-wind-motion-vector.jpg">
 </head>
 
 <body>
     <script>
-    const nombreGuardado = (sessionStorage.getItem("nombreCliente") || "").trim();
-    if (nombreGuardado.length < 3 || /\d/.test(nombreGuardado)) {
-        window.location.replace("login.html");
-    }
+        const nombreGuardado = (sessionStorage.getItem("nombreCliente") || "").trim();
+        if (nombreGuardado.length < 3 || /\d/.test(nombreGuardado)) {
+            window.location.replace("login.html");
+        }
     </script>
+
     <header class="header">
         <div class="header-left">
             <button class="btn-header-action" type="button" onclick="abrirRedes()">
@@ -40,22 +41,24 @@
         <div class="logo-container">
             <img
                 class="logo-header"
-                src="https://img.magnific.com/vector-premium/ilustracion-vectorial-diseno-logotipo-restaurante-fondo-blanco_833755-21687.jpg?semt=ais_hybrid&w=740&q=80"
-                alt="Cachopo Xavi"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_mXFFb8-CzJagrQ8QyWetPctTMOukDRLNbfVZEXEDbg&s=10"
+                alt="Climatización Xavi"
             >
         </div>
     </header>
+
     <main class="main" id="main-menu">
         <div class="buttons-overlay">
-            <button class="btn-main" type="button" onclick="abrirSeccion('food')">
-                Comidas
+            <button class="btn-main" type="button" onclick="abrirSeccion('aires')">
+                Aires
             </button>
 
-            <button class="btn-main" type="button" onclick="abrirSeccion('drink')">
-                Bebidas
+            <button class="btn-main" type="button" onclick="abrirSeccion('ventiladores')">
+                Ventiladores
             </button>
         </div>
     </main>
+
     <section id="catalog-section" class="catalog-section hidden">
         <div class="catalog-header">
             <button class="btn-back" type="button" onclick="volverAlMenu()">

@@ -1,13 +1,11 @@
+const urlBase = "http://127.0.0.1:3000";
 
 export let productosCarrito = [];
 
 /* funcion para agregar productos al carrito */
 export function agregarProductoAlCarrito(id, nombre, precio, imagen) {
+    const existente = productosCarrito.find(prod => String(prod.id) === String(id));
 
-    /* comprobamos si el producto ya existe en el carrito */
-    const existente = productosCarrito.find(p => String(p.id) === String(id));
-
-    /* si ya existe aumentamos su cantidad, si no lo agregamos al carrito */
     if (existente) {
         existente.cantidad++;
     } else {
@@ -20,17 +18,13 @@ export function agregarProductoAlCarrito(id, nombre, precio, imagen) {
         });
     }
 
-    /* actualizamos la vista del carrito */
     renderizarProductosCarrito();
 }
 
 /* funcion para aumentar la cantidad de un producto */
 export function sumarCantidad(id) {
-
-    /* buscamos el producto correspondiente mediante su id */
     const prod = productosCarrito.find(p => String(p.id) === String(id));
 
-    /* si encontramos el producto aumentamos su cantidad y actualizamos el carrito */
     if (prod) {
         prod.cantidad++;
         renderizarProductosCarrito();
@@ -39,128 +33,157 @@ export function sumarCantidad(id) {
 
 /* funcion para disminuir la cantidad de un producto */
 export function disminuirCantidad(id) {
-
-    /* buscamos el producto dentro del carrito */
     const prod = productosCarrito.find(p => String(p.id) === String(id));
 
-    /* si no encontramos el producto detenemos la funcion */
     if (!prod) return;
 
-    /* disminuimos la cantidad del producto */
     prod.cantidad--;
 
-    /* si la cantidad llega a cero eliminamos el producto del carrito */
     if (prod.cantidad <= 0) {
         eliminarProducto(id);
         return;
     }
 
-    /* actualizamos la vista del carrito */
     renderizarProductosCarrito();
 }
 
 /* funcion para eliminar un producto del carrito */
 export function eliminarProducto(id) {
-
-    /* utilizamos filter para crear un nuevo array sin el producto seleccionado */
     productosCarrito = productosCarrito.filter(p => String(p.id) !== String(id));
-
-    /* actualizamos el carrito para mostrar los cambios */
     renderizarProductosCarrito();
+}
+
+/* funcion para registrar la venta en la base de datos */
+export async function finalizarCompra() {
+    if (productosCarrito.length === 0) return;
+
+    const nombreCliente = (sessionStorage.getItem("nombreCliente") || "Cliente").trim();
+    const totalPrecio = productosCarrito.reduce(
+        (acum, prod) => acum + prod.precio * prod.cantidad,
+        0
+    );
+
+    const ventaPayload = {
+        user_name: nombreCliente,
+        total_price: totalPrecio,
+        productos: productosCarrito.map(prod => ({
+            id: Number(prod.id),
+            cantidad: prod.cantidad
+        }))
+    };
+
+    try {
+        const response = await fetch(`${urlBase}/api/sales`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(ventaPayload)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "Error al registrar la compra");
+            return;
+        }
+
+        alert(`¡Compra registrada con éxito! Venta #${data.saleId} por $${totalPrecio}`);
+        productosCarrito = [];
+        renderizarProductosCarrito();
+
+    } catch (error) {
+        console.error("Error al enviar la compra:", error);
+        alert("No se pudo conectar con el servidor para registrar la venta.");
+    }
 }
 
 /* funcion para mostrar los productos del carrito en el HTML */
 export function renderizarProductosCarrito() {
-
-    /* buscamos el contenedor donde se van a mostrar los productos */
     const contenedor = document.getElementById("productos-carrito");
-
-    /* si el contenedor no existe detenemos la funcion */
     if (!contenedor) return;
 
-    /* limpiamos el contenido anterior para evitar que se dupliquen los productos */
     contenedor.innerHTML = "";
 
-    /* recorremos todos los productos que tenemos guardados en el carrito */
+    if (productosCarrito.length === 0) return;
+
+    let totalGeneral = 0;
+
     productosCarrito.forEach(prod => {
-
-        /* calculamos el subtotal multiplicando el precio por la cantidad */
         const subtotal = prod.precio * prod.cantidad;
+        totalGeneral += subtotal;
 
-        /* creamos la tarjeta principal donde se mostrara cada producto */
         const card = document.createElement("div");
         card.classList.add("producto-carrito-card");
 
-        /* creamos el contenedor que tendra la imagen y los datos del producto */
         const info = document.createElement("div");
         info.classList.add("producto-carrito-info");
 
-        /* creamos la imagen y le asignamos su direccion y texto alternativo */
         const img = document.createElement("img");
         img.src = prod.imagen || "";
         img.alt = prod.nombre;
 
-        /* creamos el contenedor donde se mostrara la informacion del producto */
         const datos = document.createElement("div");
         datos.classList.add("producto-carrito-datos");
 
-        /* creamos un titulo para mostrar el nombre del producto */
         const titulo = document.createElement("h4");
         titulo.innerText = prod.nombre;
 
-        /* mostramos el precio, la cantidad seleccionada y el subtotal */
         const detalle = document.createElement("span");
         detalle.innerText = `Precio: $${prod.precio} | Cantidad: ${prod.cantidad} | Subtotal: $${subtotal}`;
 
-        /* agregamos el titulo y el detalle al contenedor de datos */
         datos.appendChild(titulo);
         datos.appendChild(detalle);
 
-        /* agregamos la imagen y los datos al contenedor de informacion */
         info.appendChild(img);
         info.appendChild(datos);
 
-        /* creamos el contenedor donde se agruparan los botones */
         const botones = document.createElement("div");
         botones.classList.add("producto-carrito-botones");
 
-        /* creamos el boton para disminuir la cantidad del producto */
         const btnDisminuir = document.createElement("button");
         btnDisminuir.type = "button";
         btnDisminuir.classList.add("btn-menos");
         btnDisminuir.innerText = "-";
-
-        /* cuando se presiona el boton ejecutamos la funcion para disminuir la cantidad */
         btnDisminuir.addEventListener("click", () => disminuirCantidad(prod.id));
 
-        /* creamos el boton para eliminar completamente el producto */
         const btnEliminar = document.createElement("button");
         btnEliminar.type = "button";
         btnEliminar.classList.add("btn-quitar");
         btnEliminar.innerText = "Eliminar";
-
-        /* cuando se presiona el boton eliminamos el producto del carrito */
         btnEliminar.addEventListener("click", () => eliminarProducto(prod.id));
 
-        /* creamos el boton para aumentar la cantidad del producto */
         const btnSumar = document.createElement("button");
         btnSumar.type = "button";
         btnSumar.classList.add("btn-mas");
         btnSumar.innerText = "+";
-
-        /* cuando se presiona el boton ejecutamos la funcion para sumar la cantidad */
         btnSumar.addEventListener("click", () => sumarCantidad(prod.id));
 
-        /* agregamos los tres botones al contenedor de botones */
         botones.appendChild(btnDisminuir);
         botones.appendChild(btnEliminar);
         botones.appendChild(btnSumar);
 
-        /* agregamos la informacion y los botones a la tarjeta del producto */
         card.appendChild(info);
         card.appendChild(botones);
 
-        /* finalmente agregamos la tarjeta completa al contenedor del carrito */
         contenedor.appendChild(card);
     });
+
+    /* resumen total y boton comprar del carrito */
+    const resumenCompra = document.createElement("div");
+    resumenCompra.classList.add("carrito-resumen-compra");
+
+    const textoTotal = document.createElement("span");
+    textoTotal.classList.add("carrito-total");
+    textoTotal.innerText = `Total: $${totalGeneral}`;
+
+    const btnConfirmarCompra = document.createElement("button");
+    btnConfirmarCompra.type = "button";
+    btnConfirmarCompra.classList.add("btn-finalizar-compra");
+    btnConfirmarCompra.innerText = "Comprar";
+    btnConfirmarCompra.addEventListener("click", finalizarCompra);
+
+    resumenCompra.appendChild(textoTotal);
+    resumenCompra.appendChild(btnConfirmarCompra);
+    contenedor.appendChild(resumenCompra);
 }
